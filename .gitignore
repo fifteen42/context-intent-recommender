@@ -1,0 +1,6 @@
+.env.local
+dist/
+node_modules/
+*.log
+eval/runs/*
+!eval/runs/.gitkeep

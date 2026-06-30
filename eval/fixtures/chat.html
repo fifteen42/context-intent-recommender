@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>#project-alpha | Team Chat</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #1d1c1d; color: #d1d2d3; }
+    .layout { display: grid; grid-template-columns: 230px 1fr; min-height: 720px; }
+    aside { background: #19171d; padding: 22px; }
+    main { background: #fff; color: #1d1c1d; }
+    header { border-bottom: 1px solid #ddd; padding: 18px 24px; font-weight: 700; font-size: 20px; }
+    .thread { padding: 24px; max-width: 920px; }
+    .msg { display: grid; grid-template-columns: 42px 1fr; gap: 12px; margin-bottom: 22px; }
+    .avatar { width: 40px; height: 40px; border-radius: 8px; background: #36c5f0; }
+    .name { font-weight: 700; }
+    .time { color: #6b6f76; font-size: 12px; margin-left: 6px; }
+    .input { margin: 28px 24px; border: 1px solid #ccc; border-radius: 8px; padding: 16px; color: #6b6f76; }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside><h3>Acme</h3><p># project-alpha</p><p># deploys</p><p># support</p></aside>
+    <main>
+      <header>#project-alpha</header>
+      <div class="thread">
+        <div class="msg"><div class="avatar"></div><div><span class="name">Alice</span><span class="time">9:10</span><p>Staging deploy failed after the migration.</p></div></div>
+        <div class="msg"><div class="avatar" style="background:#2eb67d"></div><div><span class="name">Bob</span><span class="time">9:12</span><p>Looks related to the user table backfill. I can check the logs.</p></div></div>
+        <div class="msg"><div class="avatar" style="background:#ecb22e"></div><div><span class="name">Carol</span><span class="time">9:15</span><p>Can someone summarize next steps and owners?</p></div></div>
+      </div>
+      <div class="input">Message #project-alpha</div>
+    </main>
+  </div>
+</body>
+</html>

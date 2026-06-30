@@ -1,0 +1,16 @@
+{
+  "name": "context-intent-recommender",
+  "version": "0.1.0",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "eval": "node eval/evaluate.mjs eval/dataset.seed.jsonl",
+    "eval:extended": "node eval/evaluate.mjs eval/dataset.extended.jsonl",
+    "eval:multimodal": "node eval/evaluate.mjs eval/dataset.multimodal.jsonl"
+  },
+  "devDependencies": {
+    "typescript": "^3.2.2"
+  }
+}

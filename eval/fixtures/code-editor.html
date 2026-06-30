@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>auth_service.ts - Code</title>
+  <style>
+    body { margin: 0; background: #1e1e1e; color: #d4d4d4; font-family: Menlo, Consolas, monospace; }
+    .layout { display: grid; grid-template-columns: 240px 1fr; min-height: 720px; }
+    aside { background: #252526; padding: 20px; color: #cccccc; }
+    header { height: 38px; background: #2d2d2d; display: flex; align-items: center; padding: 0 16px; font-family: Arial, sans-serif; }
+    pre { margin: 0; padding: 24px 32px; font-size: 15px; line-height: 1.7; }
+    .kw { color: #569cd6; } .fn { color: #dcdcaa; } .str { color: #ce9178; } .sel { background: #264f78; display: inline; }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside><strong>EXPLORER</strong><p>src</p><p>auth_service.ts</p><p>auth.test.ts</p></aside>
+    <main>
+      <header>auth_service.ts</header>
+      <pre><span class="kw">export function</span> <span class="fn">validateToken</span>(token: string) {
+  <span class="sel"><span class="kw">if</span> (!token) return false;</span>
+  <span class="kw">return</span> jwt.verify(token, <span class="str">SECRET</span>);
+}
+
+<span class="kw">export function</span> <span class="fn">requireAuth</span>(req, res, next) {
+  const token = req.headers.authorization;
+  return validateToken(token) ? next() : res.status(401).send(<span class="str">"Unauthorized"</span>);
+}</pre>
+    </main>
+  </div>
+</body>
+</html>

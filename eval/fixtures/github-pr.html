@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Add auth middleware · Pull Request #123</title>
+  <style>
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f6f8fa; color: #24292f; }
+    header { height: 56px; background: #24292f; color: white; display: flex; align-items: center; padding: 0 24px; font-weight: 600; }
+    main { max-width: 1100px; margin: 26px auto; background: white; border: 1px solid #d0d7de; border-radius: 8px; }
+    .title { padding: 24px; border-bottom: 1px solid #d0d7de; }
+    h1 { margin: 0 0 10px; font-size: 28px; font-weight: 600; }
+    .badge { display: inline-block; background: #1f883d; color: white; border-radius: 2em; padding: 4px 10px; font-size: 13px; }
+    nav { display: flex; gap: 24px; padding: 14px 24px; border-bottom: 1px solid #d0d7de; font-weight: 600; }
+    .content { display: grid; grid-template-columns: 1fr 290px; gap: 24px; padding: 24px; }
+    .file { border: 1px solid #d0d7de; border-radius: 6px; margin-bottom: 14px; }
+    .file h3 { margin: 0; padding: 10px 14px; background: #f6f8fa; font-size: 14px; border-bottom: 1px solid #d0d7de; }
+    pre { margin: 0; padding: 14px; font-size: 13px; line-height: 1.55; overflow: hidden; }
+    .add { background: #dafbe1; }
+    .del { background: #ffebe9; }
+    aside { border: 1px solid #d0d7de; border-radius: 6px; padding: 16px; height: fit-content; }
+    .muted { color: #57606a; }
+  </style>
+</head>
+<body>
+  <header>GitHub · acme / api</header>
+  <main>
+    <section class="title">
+      <h1>Add auth middleware <span class="muted">#123</span></h1>
+      <span class="badge">Open</span>
+      <span class="muted">alice wants to merge 4 commits into main</span>
+    </section>
+    <nav><span>Conversation</span><span>Commits 4</span><span>Checks 9</span><span>Files changed 8</span></nav>
+    <section class="content">
+      <div>
+        <div class="file">
+          <h3>src/middleware/auth.ts</h3>
+          <pre><span class="add">+ export function requireAuth(req, res, next) {</span>
+<span class="add">+   const token = req.headers.authorization;</span>
+<span class="add">+   if (!token) return res.status(401).send("missing token");</span>
+<span class="add">+   return verifyToken(token).then(next);</span>
+<span class="add">+ }</span></pre>
+        </div>
+        <div class="file">
+          <h3>tests/auth.test.ts</h3>
+          <pre><span class="add">+ it("rejects missing token", async () => {</span>
+<span class="add">+   await request(app).get("/private").expect(401);</span>
+<span class="add">+ });</span></pre>
+        </div>
+      </div>
+      <aside>
+        <strong>Reviewers</strong><p>bob requested changes</p>
+        <strong>Checks</strong><p>All checks passed</p>
+        <strong>Labels</strong><p>security, backend</p>
+      </aside>
+    </section>
+  </main>
+</body>
+</html>
